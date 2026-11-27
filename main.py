@@ -3,8 +3,7 @@
 Draws a one-page newspaper front page (1024x1024) summing up Friday
 27 November 2026, entirely with vector-style illustration drawn in code
 -- no photographs, no copied artwork -- then writes it to
-/output/entry.png (or $MAKEFUN_OUTPUT_DIR outside the grader) and to
-entry.png next to this script.
+/output/entry.png (or $MAKEFUN_OUTPUT_DIR outside the grader).
 
 Python 3.8+ (tested on 3.12.3), standard library only, no network.
 Deterministic: two runs produce byte-identical PNG output (fixed zlib
@@ -449,7 +448,6 @@ def main():
     data = png_bytes(render())
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUTPUT_DIR / "entry.png").write_bytes(data)
-    (HERE / "entry.png").write_bytes(data)
 
 
 if __name__ == "__main__":
